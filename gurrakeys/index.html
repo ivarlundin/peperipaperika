@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gurrakeys</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to recorder</a>
+  <div class="shell">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Labs</p>
+        <h1>Gurrakeys</h1>
+      </div>
+      <p class="lede">Record a MIDI keyboard, then hand the take to a model for sheet music.</p>
+    </header>
+
+    <div class="layout">
+      <aside class="panel projects" aria-labelledby="projects-heading">
+        <div class="panel-head">
+          <h2 id="projects-heading">Projects</h2>
+          <button type="button" id="btn-new" class="btn">New</button>
+        </div>
+        <ul id="project-list" class="project-list"></ul>
+      </aside>
+
+      <main id="main" class="stack">
+        <section class="panel" aria-labelledby="setup-heading">
+          <h2 id="setup-heading">Project</h2>
+          <div class="fields">
+            <label>
+              Name
+              <input id="project-name" type="text" maxlength="80" autocomplete="off">
+            </label>
+            <label>
+              Key
+              <select id="project-key"></select>
+            </label>
+            <label>
+              Time signature
+              <select id="project-time"></select>
+            </label>
+            <label>
+              Tempo
+              <input id="project-tempo" type="number" min="30" max="300" step="1" inputmode="numeric">
+            </label>
+          </div>
+          <div class="row">
+            <button type="button" id="btn-delete" class="btn btn-quiet">Delete project</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="record-heading">
+          <div class="panel-head">
+            <h2 id="record-heading">Record</h2>
+            <p id="midi-status" class="status" role="status">Looking for a MIDI keyboard…</p>
+          </div>
+          <label class="device">
+            MIDI input
+            <select id="midi-input" disabled></select>
+          </label>
+          <div class="transport">
+            <button type="button" id="btn-record" class="btn btn-record" disabled>Record</button>
+            <button type="button" id="btn-stop" class="btn" disabled>Stop</button>
+            <p id="clock" class="clock" aria-live="off">0:00.0</p>
+          </div>
+          <p id="live-note" class="live-note">Play the keyboard to confirm it is connected.</p>
+          <ol id="event-log" class="event-log" aria-label="Latest notes"></ol>
+          <p class="hint">Chrome or Edge, on this computer. Connect the keyboard before you press Record. Space starts and stops a take when you are not typing.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="handoff-heading">
+          <h2 id="handoff-heading">Handoff</h2>
+          <p class="hint">Download the MIDI file, copy the prompt, or open a mail draft. A mail link cannot attach the file, so attach the download yourself.</p>
+          <div class="row wrap">
+            <button type="button" id="btn-download" class="btn" disabled>Download MIDI</button>
+            <button type="button" id="btn-copy" class="btn" disabled>Copy prompt</button>
+            <button type="button" id="btn-mail" class="btn" disabled>Email draft</button>
+            <button type="button" id="btn-send" class="btn btn-strong" disabled>Send to model</button>
+          </div>
+          <p id="handoff-status" class="status" role="status"></p>
+          <label class="prompt-label">
+            Prompt
+            <textarea id="prompt-preview" readonly rows="8"></textarea>
+          </label>
+          <div id="result" class="result" hidden>
+            <h3>Model reply</h3>
+            <div id="score" class="score" hidden></div>
+            <pre id="result-text"></pre>
+          </div>
+        </section>
+
+        <details class="panel settings">
+          <summary>Model and mail settings</summary>
+          <p class="hint">The API key stays in this browser. The provider has to allow requests from this page. If the browser blocks the call, use Download, Copy prompt, or Email draft.</p>
+          <div class="fields">
+            <label>
+              Provider
+              <select id="setting-provider">
+                <option value="openai">OpenAI-compatible</option>
+                <option value="anthropic">Anthropic</option>
+                <option value="custom">Custom URL</option>
+              </select>
+            </label>
+            <label class="span-2">
+              API URL
+              <input id="setting-url" type="url" autocomplete="off" spellcheck="false">
+            </label>
+            <label>
+              Model
+              <input id="setting-model" type="text" autocomplete="off" spellcheck="false" placeholder="Model name">
+            </label>
+            <label class="span-2">
+              API key
+              <input id="setting-key" type="password" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="span-2">
+              Mail to
+              <input id="setting-mail" type="email" autocomplete="email" placeholder="Optional address">
+            </label>
+          </div>
+        </details>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
